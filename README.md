@@ -343,3 +343,7 @@ ln -sf "$PWD/.venv/bin/review" ~/.local/bin/review
 - экспорт маркеров в DaVinci Resolve (CSV) — прямой мост в существующий монтажный процесс;
 - голосовые комментарии через локальный whisper;
 - шеринг клиенту по ссылке.
+
+## Лицензия
+
+MIT — см. [LICENSE](LICENSE). Иконки Lucide — ISC.

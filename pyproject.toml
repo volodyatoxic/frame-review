@@ -3,6 +3,7 @@ name = "frame-review"
 version = "0.1.0"
 description = "Локальное видео-ревью: тайм-коды, комментарии, рисование поверх кадра"
 requires-python = ">=3.11"
+license = "MIT"
 dependencies = ["pillow>=10"]
 
 [project.scripts]
