@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вырезки</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/cut.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="bar">
+    <strong id="ttl">—</strong>
+    <div id="imgs" class="imgs"></div>
+    <span class="grow"></span>
+    <span id="status" class="status"></span>
+    <button id="btn-submit" class="send">Отправить агенту</button>
+  </header>
+
+  <main class="main cutmain">
+    <nav id="tools" class="tools">
+      <button data-tool="lasso" data-icon="lasso" title="Лассо · L — обвести от руки"></button>
+      <button data-tool="poly" data-icon="poly" title="Полигональное лассо · P — клики ставят вершины, клик в первую точку / двойной клик / Enter замыкает"></button>
+      <button data-tool="smart" data-icon="sparkle" title="Умное выделение · S — клик по объекту, или рамка вокруг него (Apple Vision)"></button>
+      <button data-tool="wand" data-icon="wand" title="Волшебная палочка · W — по цвету"></button>
+      <span class="tools-gap"></span>
+      <button data-tool="brush" data-icon="brush" title="Кисть · B (⌥ — пипетка, [ ] — размер)"></button>
+      <button data-tool="eraser" data-icon="eraser2" title="Ластик · E"></button>
+      <button data-tool="picker" data-icon="pipette" title="Пипетка · I"></button>
+      <span class="tools-gap"></span>
+      <button data-tool="hand" data-icon="hand" title="Рука · H (или держи пробел)"></button>
+      <span class="grow"></span>
+      <input id="color" type="color" value="#7a6a5a" title="Цвет кисти">
+    </nav>
+
+    <section class="viewport" id="vp">
+      <canvas id="cv"></canvas>
+      <div id="opts" class="opts"></div>
+      <div id="hint" class="hint"></div>
+      <div id="toast" class="toast"></div>
+      <div id="busy" class="busy hidden"><div class="spinner"></div><span id="busy-msg">Vision ищет объект…</span></div>
+    </section>
+
+    <aside class="side cutside">
+      <div class="panel" id="selpanel">
+        <div class="panel-head"><strong>Выделение</strong><span id="selinfo" class="dim small"></span></div>
+        <div class="seg selmode" id="selmode" title="Shift — добавить, ⌥ — вычесть">
+          <button data-mode="new">Новое</button>
+          <button data-mode="add">Добавить</button>
+          <button data-mode="sub">Вычесть</button>
+        </div>
+        <div class="acts">
+          <button id="btn-cut" class="primary" title="Enter · ⇧⌘J — вырезать из активного слоя в новый (на месте останется дыра)">Вырезать в слой</button>
+          <button id="btn-copy" title="⌘J — скопировать в новый слой, активный не трогать">Копия в слой</button>
+        </div>
+        <div class="acts small-acts">
+          <button id="btn-grow" title="Расширить выделение на 2 px">Край +2</button>
+          <button id="btn-shrink" title="Сузить выделение на 2 px">Край −2</button>
+          <button id="btn-invert" title="⇧⌘I — инвертировать">Инверт.</button>
+          <button id="btn-deselect" title="⌘D — снять">Снять</button>
+        </div>
+      </div>
+
+      <div class="panel layers-panel">
+        <div class="panel-head">
+          <strong>Слои</strong>
+          <span class="grow"></span>
+          <button id="btn-newlayer" class="ghost" data-icon="plus" title="Новый пустой слой — рисовать отдельно"></button>
+          <button id="btn-undo" class="ghost" data-icon="undo-2" title="Отменить · ⌘Z"></button>
+          <button id="btn-redo" class="ghost" data-icon="redo" title="Вернуть · ⇧⌘Z"></button>
+        </div>
+        <div id="layers" class="layers"></div>
+        <label class="ghost-toggle" title="⇧G — только на экране, в PNG не попадает">
+          <input type="checkbox" id="ghost-all"> Вырезки полупрозрачные — видно фон под ними
+        </label>
+        <div class="dim small layer-help">Клик — активный слой (из него режем и по нему рисуем) · двойной клик по имени — переименовать</div>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="/static/icons.js"></script>
+<script src="/static/cut-icons.js"></script>
+<script src="/static/cut.js"></script>
+<script src="/static/closer.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ревью</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="bar">
+    <strong id="ttl">—</strong>
+    <span id="meta" class="dim"></span>
+    <span class="grow"></span>
+    <span id="status" class="status"></span>
+    <button id="btn-submit" class="send">Отправить агенту</button>
+  </header>
+
+  <main class="main">
+    <section class="left">
+      <div class="stagewrap">
+        <div id="stage" class="stage">
+          <video id="vid" playsinline preload="auto"></video>
+          <canvas id="cv"></canvas>
+        </div>
+        <div id="gate" class="gate">
+          <div class="gate-box">
+            <div id="gate-msg">Готовим видео для браузера</div>
+            <div class="progress"><div id="gate-bar"></div></div>
+            <div id="gate-sub" class="dim small"></div>
+          </div>
+        </div>
+        <div id="toast" class="toast"></div>
+      </div>
+
+      <div class="controls">
+        <div id="track" class="track">
+          <div id="played" class="played"></div>
+          <div id="range" class="range hidden"></div>
+          <div id="pins" class="pins"></div>
+          <div id="head" class="head"></div>
+        </div>
+
+        <div class="row">
+          <div class="row-side">
+            <button id="btn-play" class="ghost" data-icon="play" title="Плей · Space"></button>
+            <span class="tc"><span id="tc-main">00:00:00</span><span id="tc-f">:00</span></span>
+            <select id="rate" class="rate" title="Скорость · Shift+&lt; медленнее, Shift+&gt; быстрее (⌃, ⌃.)"></select>
+          </div>
+
+          <div class="row-mid">
+            <div id="toolbtns" class="seg">
+              <button data-tool="select" data-icon="mouse-pointer-2" title="Выбор · ⌃V"></button>
+              <button data-tool="pencil" data-icon="pencil" title="Карандаш · ⌃B"></button>
+              <button data-tool="rect" data-icon="square" title="Прямоугольник · ⌃R"></button>
+              <button data-tool="arrow" data-icon="move-up-right" title="Стрелка · ⌃A"></button>
+              <button data-tool="text" data-icon="type" title="Текст · ⌃T"></button>
+              <button data-tool="eraser" data-icon="eraser" title="Ластик · ⌃E"></button>
+            </div>
+            <div id="colors" class="colors"></div>
+            <input id="sw" class="width" type="range" min="1" max="12" value="4" title="Толщина">
+          </div>
+
+          <div class="row-side row-right">
+            <button id="btn-undo" class="ghost" data-icon="undo-2" title="Отменить · ⌘Z"></button>
+            <button id="btn-clear" class="ghost" data-icon="trash-2" title="Снять пометки с кадра"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="side-head">
+        <strong>Правки</strong>
+        <span id="count" class="dim"></span>
+      </div>
+
+      <div id="list" class="list"></div>
+
+      <div class="composer" id="composer">
+        <div class="composer-head">
+          <span id="comp-tc" class="tc">00:00:00:00</span>
+          <span id="comp-state" class="dim small"></span>
+          <span class="grow"></span>
+          <button id="comp-cancel" class="ghost hidden" data-icon="x" title="Отменить · Esc"></button>
+        </div>
+        <textarea id="comp-text" rows="1"
+          placeholder="Просто начни печатать — комментарий к этому кадру…"></textarea>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<input id="textinput" class="textinput hidden" placeholder="текст…">
+<script src="/static/icons.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/closer.js"></script>
+</body>
+</html>

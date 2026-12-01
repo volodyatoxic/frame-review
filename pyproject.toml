@@ -1,0 +1,19 @@
+[project]
+name = "frame-review"
+version = "0.1.0"
+description = "Локальное видео-ревью: тайм-коды, комментарии, рисование поверх кадра"
+requires-python = ">=3.11"
+dependencies = ["pillow>=10"]
+
+[project.scripts]
+review = "frame_review.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["frame_review"]
+
+[tool.setuptools.package-data]
+frame_review = ["web/*", "*.swift"]

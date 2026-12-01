@@ -1,0 +1,143 @@
+/* Редактор вырезок. Та же подача, что у видео-ревью: тёмная, без линий,
+   слои различаются подложкой. Базовые токены и кнопки — из style.css. */
+
+.imgs { display: flex; gap: 4px; overflow-x: auto; max-width: 52vw; scrollbar-width: none; }
+.imgs button {
+  font-size: 12px; padding: 4px 10px; border-radius: 99px;
+  background: var(--fill-1); white-space: nowrap; max-width: 220px;
+  overflow: hidden; text-overflow: ellipsis; display: block;
+}
+.imgs button.on { background: var(--fill-3); }
+
+.cutmain { gap: 0; }
+
+/* --------------------------------------------------------------- инструменты */
+.tools {
+  flex: none; width: 52px; display: flex; flex-direction: column; align-items: center;
+  gap: 3px; padding: 10px 0 12px 8px;
+}
+.tools button { width: 38px; height: 36px; padding: 0; border-radius: var(--r-md); }
+.tools button svg { width: 19px; height: 19px; }
+.tools button.on { background: var(--blue); }
+.tools-gap { height: 10px; }
+#color {
+  width: 32px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer;
+  border-radius: 99px; overflow: hidden;
+}
+#color::-webkit-color-swatch-wrapper { padding: 0; }
+#color::-webkit-color-swatch { border: 0; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25); }
+
+/* --------------------------------------------------------------- холст */
+.viewport {
+  position: relative; flex: 1; min-width: 0; min-height: 0;
+  margin: 8px 8px 10px 4px; border-radius: var(--r-lg); overflow: hidden;
+  background: #16161a;
+}
+.viewport canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.viewport canvas.grab { cursor: grab; }
+.viewport canvas.grabbing { cursor: grabbing; }
+.viewport canvas.nocursor { cursor: none; }
+
+.opts {
+  position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 12px;
+  padding: 6px 12px; border-radius: 99px; font-size: 12px;
+  background: rgba(28, 28, 32, .82);
+  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+.opts:empty { display: none; }
+.opts label { display: flex; align-items: center; gap: 6px; color: var(--dim); white-space: nowrap; }
+.opts input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 90px; height: 3px;
+  border-radius: 99px; background: var(--fill-3); outline: none;
+}
+.opts input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 12px; height: 12px;
+  border-radius: 99px; background: #fff; cursor: pointer;
+}
+.opts .val { color: var(--fg); font-variant-numeric: tabular-nums; min-width: 26px; }
+.opts .seg button { font-size: 12px; padding: 2px 9px; }
+.opts input[type=checkbox] { accent-color: var(--blue); }
+
+.hint {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis;
+  font-size: 12px; color: var(--dim); pointer-events: none; white-space: nowrap;
+  padding: 4px 12px; border-radius: 99px; background: rgba(11, 11, 14, .6);
+}
+.hint:empty { display: none; }
+.viewport .toast { bottom: 48px; }
+
+.busy {
+  position: absolute; right: 14px; top: 12px; display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 99px; font-size: 12px;
+  background: rgba(28, 28, 32, .9);
+}
+.spinner {
+  width: 13px; height: 13px; border-radius: 99px;
+  border: 2px solid var(--fill-3); border-top-color: var(--blue);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* --------------------------------------------------------------- правая колонка */
+.cutside { width: 300px; gap: 10px; }
+.panel { background: var(--fill-1); border-radius: var(--r-lg); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.panel-head { display: flex; align-items: center; gap: 6px; min-height: 24px; }
+.panel-head strong { font-size: 13.5px; font-weight: 590; }
+.panel-head button { padding: 3px 5px; }
+.panel-head button svg { width: 15px; height: 15px; }
+.selmode button { flex: 1; font-size: 12px; padding: 4px 4px; white-space: nowrap; }
+.acts { display: flex; gap: 6px; }
+.acts button { flex: 1; background: var(--fill-2); padding: 7px 8px; }
+.acts button:hover { background: var(--fill-3); }
+.acts button.primary { background: var(--blue); font-weight: 590; }
+.acts button.primary:hover { background: #3b9bff; }
+.small-acts button { font-size: 11.5px; padding: 5px 4px; background: var(--fill-1); }
+
+.layers-panel { flex: 1 1 0; min-height: 0; }
+.layers {
+  flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px;
+  scrollbar-width: thin; scrollbar-color: var(--fill-3) transparent;
+}
+.layer {
+  display: flex; align-items: center; gap: 7px; padding: 4px 4px 4px 2px;
+  border-radius: var(--r-md); cursor: pointer; flex: none;
+}
+.layer:hover { background: var(--fill-1); }
+.layer.on { background: var(--fill-2); box-shadow: inset 3px 0 0 var(--blue); }
+.layer.flash { animation: flash 1.2s ease; }
+@keyframes flash { 0%, 40% { background: rgba(10, 132, 255, .35); } 100% { background: transparent; } }
+.layer.off .lname, .layer.off canvas { opacity: .4; }
+.layer canvas {
+  width: 40px; height: 40px; flex: none; border-radius: 6px;
+  background: repeating-conic-gradient(#3a3a40 0% 25%, #2a2a30 0% 50%) 50% / 10px 10px;
+}
+.lname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lname input {
+  font: inherit; color: var(--fg); background: var(--bg); border: 0; outline: 0;
+  width: 100%; padding: 2px 5px; border-radius: 5px; box-shadow: 0 0 0 2px var(--blue);
+}
+.layer button { padding: 3px 4px; }
+.layer button svg { width: 15px; height: 15px; }
+.layer .lacts { display: flex; opacity: 0; transition: opacity .12s; }
+.layer:hover .lacts, .layer.on .lacts { opacity: 1; }
+.layer .eye { opacity: .9; }
+.layer-help { padding: 0 2px; line-height: 1.4; }
+
+/* style.css на узком экране раскладывает .side в колонку под сценой —
+   редактору нужен холст во всю высоту, поэтому держим ряд */
+@media (max-width: 1040px) {
+  .main.cutmain { flex-direction: row; }
+  .side.cutside { width: 236px; flex: none; min-height: 0; padding: 8px 10px 10px 2px; }
+  .imgs { max-width: 40vw; }
+  .opts { flex-wrap: wrap; border-radius: var(--r-lg); max-width: calc(100% - 24px); }
+}
+
+/* призрак: последний вырез или режим «все полупрозрачные» */
+.layer.ghost canvas { opacity: .45; }
+.layer.ghost .lname { font-style: italic; color: #c9ccd4; }
+.ghost-toggle {
+  display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--dim);
+  padding: 2px 2px; cursor: pointer; flex: none;
+}
+.ghost-toggle input { accent-color: var(--blue); margin: 0; }
